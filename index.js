@@ -1,5 +1,5 @@
-const core = require("@actions/core")
-const { installNodenv } = require("./installer")
+import * as core from "@actions/core"
+import { installNodenv } from "./installer.js"
 
 function run() {
   return Promise.resolve().then(() =>
@@ -7,5 +7,7 @@ function run() {
   )
 }
 
-module.exports = run()
-module.exports.catch(core.setFailed)
+const result = run()
+result.catch(core.setFailed)
+
+export default result

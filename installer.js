@@ -1,18 +1,16 @@
-const path = require("path")
-const core = require("@actions/core")
-const tools = require("@actions/tool-cache")
+import path from "node:path"
+import * as core from "@actions/core"
+import * as tools from "@actions/tool-cache"
 
 const TOOL_NAME = "nodenv"
 
-module.exports = {
-  installNodenv: async function (version) {
-    const toolPath = tools.find(TOOL_NAME, version) || downloadNodenv(version)
+export async function installNodenv(version) {
+  const toolPath = tools.find(TOOL_NAME, version) || downloadNodenv(version)
 
-    // prepend bin directory to PATH for future tasks
-    core.addPath(path.join(await toolPath, "bin"))
+  // prepend bin directory to PATH for future tasks
+  core.addPath(path.join(await toolPath, "bin"))
 
-    return toolPath
-  }
+  return toolPath
 }
 
 async function downloadNodenv(version) {

@@ -1,16 +1,20 @@
-/* global jest, describe, it, beforeAll, expect */
+import { jest, describe, it, beforeAll, expect } from "@jest/globals"
+import * as io from "@actions/io"
+import process from "node:process"
+import path from "node:path"
+import { existsSync } from "node:fs"
 
-jest.mock("@actions/core")
+jest.unstable_mockModule("@actions/core", () => ({
+  addPath: jest.fn()
+}))
 
-const io = require("@actions/io")
-const process = require("process")
-const path = require("path")
-const existsSync = require("fs").existsSync
+process.env.RUNNER_TOOL_CACHE = path.join(
+  import.meta.dirname,
+  "../tmp/runner_tools"
+)
+process.env.RUNNER_TEMP = path.join(import.meta.dirname, "../tmp/runner_tmpdir")
 
-process.env.RUNNER_TOOL_CACHE = path.join(__dirname, "../tmp/runner_tools")
-process.env.RUNNER_TEMP = path.join(__dirname, "../tmp/runner_tmpdir")
-
-const installNodenv = require("./installer").installNodenv
+const { installNodenv } = await import("./installer.js")
 
 describe("installer tests", () => {
   beforeAll(async () => {

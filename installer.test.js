@@ -1,12 +1,19 @@
 import { jest, describe, it, beforeAll, expect } from "@jest/globals"
 import * as io from "@actions/io"
+import * as actualCore from "@actions/core"
 import process from "node:process"
 import path from "node:path"
 import { existsSync } from "node:fs"
 
-jest.unstable_mockModule("@actions/core", () => ({
-  addPath: jest.fn()
-}))
+// automock @actions/core for installer.js and (ESM-only) @actions/tool-cache
+jest.unstable_mockModule("@actions/core", () =>
+  Object.fromEntries(
+    Object.entries(actualCore).map(([k, v]) => [
+      k,
+      typeof v === "function" ? jest.fn() : v
+    ])
+  )
+)
 
 process.env.RUNNER_TOOL_CACHE = path.join(
   import.meta.dirname,

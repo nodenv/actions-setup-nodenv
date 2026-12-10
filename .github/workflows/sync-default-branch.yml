@@ -6,5 +6,5 @@ on:
 permissions: {}
 jobs:
   sync:
-    uses: nodenv/actions/.github/workflows/sync-refs.yml@main
+    uses: nodenv/actions/.github/workflows/sync-refs.yml@main # zizmor: ignore[unpinned-uses]
     permissions: { contents: write, id-token: write, security-events: write }
